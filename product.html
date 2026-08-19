@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>lilee boutique — product</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2b1a10;
+    --bone:#ffffff;
+    --bone-soft:#f5f1ec;
+    --stone:#8c7a6b;
+    --stone-line:#e2d9cd;
+    --oxblood:#5c3a24;
+    --oxblood-soft:#7a5237;
+    --brass:#8c7256;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bone);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    font-weight:400;
+    line-height:1.5;
+  }
+  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
+  a{ color:inherit; text-decoration:none; }
+  img,svg{ display:block; max-width:100%; }
+
+  .label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--stone);
+  }
+  h1,h2,h3{ font-family:'Fraunces', serif; font-weight:450; letter-spacing:-0.01em; color:var(--ink); }
+  .wrap{ max-width:1240px; margin:0 auto; padding:0 40px; }
+
+  /* NAV (same as home) */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,255,255,0.92); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--stone-line);
+  }
+  nav{ display:flex; align-items:center; justify-content:space-between; padding:22px 40px; max-width:1240px; margin:0 auto; }
+  .logo .word{ font-family:'Fraunces', serif; font-size:22px; letter-spacing:0.005em; font-weight:600; }
+  .nav-links{ display:flex; gap:36px; }
+  .nav-links a{ font-size:13px; letter-spacing:0.04em; text-transform:uppercase; font-weight:500; position:relative; padding-bottom:4px; }
+  .nav-links a::after{ content:''; position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--oxblood); transition:width 0.3s ease; }
+  .nav-links a:hover::after{ width:100%; }
+  .nav-right{ display:flex; align-items:center; gap:22px; }
+  .icon-btn{ font-size:13px; letter-spacing:0.04em; text-transform:uppercase; font-weight:500; }
+  .bag{ display:flex; align-items:center; gap:6px; border:1px solid var(--ink); padding:8px 14px; border-radius:2px; font-size:12px; letter-spacing:0.05em; text-transform:uppercase; }
+
+  /* BREADCRUMB */
+  .crumb{ padding:26px 0 0; font-size:12px; color:var(--stone); }
+  .crumb a{ color:var(--stone); }
+  .crumb a:hover{ color:var(--ink); }
+
+  /* PRODUCT LAYOUT */
+  .product{
+    display:grid; grid-template-columns:1fr 1fr; gap:64px;
+    padding:34px 0 90px; max-width:1240px; margin:0 auto;
+  }
+  .product-art{
+    background:var(--bone-soft); border:1px solid var(--stone-line);
+    aspect-ratio:4/5; display:flex; align-items:center; justify-content:center;
+    position:relative;
+  }
+  .product-art svg{ width:46%; }
+  .art-tag{
+    position:absolute; top:16px; left:16px;
+    font-family:'IBM Plex Mono', monospace; font-size:10px; letter-spacing:0.1em; text-transform:uppercase;
+    background:var(--bone); border:1px solid var(--stone-line); padding:5px 10px; color:var(--oxblood);
+  }
+
+  .product-info h1{ font-size:clamp(30px,3.4vw,42px); margin:14px 0 10px; }
+  .price-row{ display:flex; align-items:baseline; gap:12px; margin-bottom:22px; }
+  .price-row .price{ font-family:'IBM Plex Mono', monospace; font-size:18px; }
+  .product-desc{ color:#4a4238; font-size:15px; max-width:440px; margin-bottom:30px; }
+
+  .field{ margin-bottom:26px; }
+  .field-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+  .field-head .label{ margin:0; }
+  .size-guide-link{ font-size:12px; text-decoration:underline; color:var(--stone); }
+
+  .size-row{ display:flex; gap:10px; flex-wrap:wrap; }
+  .size-btn{
+    border:1px solid var(--stone-line); background:var(--bone);
+    padding:11px 18px; font-size:13px; font-family:'Inter',sans-serif; font-weight:500;
+    cursor:pointer; transition:all 0.15s ease; letter-spacing:0.02em;
+  }
+  .size-btn:hover{ border-color:var(--ink); }
+  .size-btn.active{ background:var(--ink); color:var(--bone); border-color:var(--ink); }
+  .size-btn.disabled{ color:var(--stone-line); text-decoration:line-through; cursor:not-allowed; border-color:var(--stone-line); }
+
+  .qty-row{ display:flex; align-items:center; border:1px solid var(--stone-line); width:fit-content; }
+  .qty-row button{
+    background:none; border:none; width:40px; height:44px; font-size:16px; cursor:pointer; color:var(--ink);
+  }
+  .qty-row span{ width:36px; text-align:center; font-family:'IBM Plex Mono', monospace; font-size:14px; }
+
+  .buy-row{ display:flex; gap:14px; margin:30px 0 10px; flex-wrap:wrap; }
+  .btn-primary{
+    background:var(--ink); color:var(--bone); padding:16px 30px; font-size:13px;
+    letter-spacing:0.06em; text-transform:uppercase; border:1px solid var(--ink); border-radius:2px;
+    font-weight:500; cursor:pointer; transition:background 0.25s ease, color 0.25s ease; flex:1; text-align:center;
+  }
+  .btn-primary:hover{ background:var(--oxblood); border-color:var(--oxblood); }
+  .btn-secondary{
+    background:transparent; color:var(--ink); padding:16px 30px; font-size:13px;
+    letter-spacing:0.06em; text-transform:uppercase; border:1px solid var(--ink); border-radius:2px;
+    font-weight:500; cursor:pointer; transition:all 0.25s ease; flex:1; text-align:center;
+  }
+  .btn-secondary:hover{ background:var(--ink); color:var(--bone); }
+
+  .stock-note{ font-size:12.5px; color:var(--stone); margin-bottom:6px; }
+
+  /* ACCORDION */
+  .accordion{ margin-top:36px; border-top:1px solid var(--stone-line); }
+  .acc-item{ border-bottom:1px solid var(--stone-line); }
+  .acc-head{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:18px 2px; cursor:pointer; font-size:14px; font-weight:500;
+  }
+  .acc-head .plus{ font-family:'IBM Plex Mono', monospace; font-size:15px; color:var(--stone); transition:transform 0.2s ease; }
+  .acc-item.open .plus{ transform:rotate(45deg); }
+  .acc-body{
+    max-height:0; overflow:hidden; transition:max-height 0.3s ease;
+    font-size:13.5px; color:#4a4238;
+  }
+  .acc-item.open .acc-body{ max-height:220px; }
+  .acc-body-inner{ padding:0 2px 20px; }
+  .acc-body-inner .care-row{
+    display:flex; justify-content:space-between;
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; letter-spacing:0.04em;
+    padding:7px 0; border-bottom:1px solid var(--stone-line); text-transform:uppercase; color:#5c5346;
+  }
+  .acc-body-inner .care-row:last-child{ border-bottom:none; }
+  .acc-body-inner .care-row b{ color:var(--ink); font-weight:500; }
+
+  /* RELATED */
+  .related{ padding:20px 0 100px; border-top:1px solid var(--stone-line); }
+  .related .wrap{ padding-top:70px; }
+  .related h2{ font-size:clamp(24px,3vw,32px); margin-bottom:40px; }
+  .grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:28px; }
+  .card{ display:flex; flex-direction:column; cursor:pointer; }
+  .card-art{
+    background:var(--bone-soft); border:1px solid var(--stone-line); aspect-ratio:3/4;
+    display:flex; align-items:center; justify-content:center; margin-bottom:16px;
+    transition:border-color 0.2s ease;
+  }
+  .card:hover .card-art{ border-color:var(--ink); }
+  .card:hover h3{ color:var(--oxblood); }
+  .card h3{ font-size:16px; font-weight:450; margin-bottom:4px; transition:color 0.2s ease; }
+  .card .price{ font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--stone); }
+  .card-art svg{ width:60%; }
+
+  footer{ background:var(--bone-soft); border-top:1px solid var(--stone-line); padding:40px 0; text-align:center; }
+  footer span{ font-size:12px; color:var(--stone); }
+
+  .toast{
+    position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:var(--ink); color:var(--bone); padding:14px 26px; font-size:13px;
+    letter-spacing:0.03em; border-radius:2px; opacity:0; pointer-events:none;
+    transition:opacity 0.25s ease, transform 0.25s ease; z-index:100;
+  }
+  .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+  @media (max-width:860px){
+    .nav-links{ display:none; }
+    .product{ grid-template-columns:1fr; gap:32px; padding-top:20px; }
+    .grid{ grid-template-columns:repeat(2,1fr); }
+    .wrap, nav{ padding-left:22px; padding-right:22px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="index.html" class="logo"><span class="word">lilee boutique</span></a>
+    <div class="nav-links">
+      <a href="index.html#collection">New Arrivals</a>
+      <a href="index.html#collection">Essentials</a>
+      <a href="index.html#collection">Outerwear</a>
+      <a href="#">Journal</a>
+    </div>
+    <div class="nav-right">
+      <a href="#" class="icon-btn">Account</a>
+      <a href="#" class="bag">Bag (<span id="bagCount">0</span>)</a>
+    </div>
+  </nav>
+</header>
+
+<div class="wrap crumb">
+  <a href="index.html">Shop</a> &nbsp;/&nbsp; <span id="crumbName">Product</span>
+</div>
+
+<section class="product wrap" id="productRoot">
+  <!-- filled by JS -->
+</section>
+
+<section class="related">
+  <div class="wrap">
+    <h2>You might also like</h2>
+    <div class="grid" id="relatedGrid"></div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 lilee boutique. All rights reserved.</span>
+</footer>
+
+<div class="toast" id="toast">Added to bag</div>
+
+<script>
+  const PRODUCTS = {
+    "weekday-tee": {
+      name: "Cotton Weekday Tee",
+      price: 68,
+      tag: "New",
+      fabric: "100% Cotton",
+      desc: "A heavyweight cotton tee built for daily rotation — dense enough to hold its shape wash after wash, soft enough to wear straight off the line.",
+      sizes: ["XS","S","M","L","XL"],
+      outOfStock: [],
+      composition: "100% Cotton",
+      origin: "Cut & Sewn — Porto, PT",
+      care: "Cold Wash, Line Dry",
+      fit: "True to Size, Relaxed",
+      art: `<path d="M30 20 L45 10 L75 10 L90 20 L108 32 L98 55 L82 45 L82 135 L38 135 L38 45 L22 55 L12 32 Z" stroke="#2b1a10" stroke-width="1.3"/>`
+    },
+    "cotton-crewneck": {
+      name: "Cotton Crewneck",
+      price: 118,
+      tag: "",
+      fabric: "100% Cotton",
+      desc: "A brushed cotton crewneck with a substantial hand-feel — layers cleanly under the overshirt or stands alone on its own.",
+      sizes: ["XS","S","M","L","XL"],
+      outOfStock: ["XS"],
+      composition: "100% Cotton",
+      origin: "Cut & Sewn — Porto, PT",
+      care: "Cold Wash, Line Dry",
+      fit: "True to Size, Relaxed",
+      art: `<path d="M35 15 H85 V30 H95 L100 60 H85 V135 H35 V60 H20 L25 30 H35 Z" stroke="#2b1a10" stroke-width="1.3"/><line x1="60" y1="30" x2="60" y2="135" stroke="#8c7256" stroke-width="0.6" stroke-dasharray="2 4"/>`
+    },
+    "linen-trouser": {
+      name: "Linen Tapered Trouser",
+      price: 168,
+      tag: "",
+      fabric: "100% Linen",
+      desc: "A tapered linen trouser cut for warm-weather tailoring — breathable, softly structured, and finished with a clean waistband.",
+      sizes: ["28","30","32","34","36"],
+      outOfStock: ["28"],
+      composition: "100% Linen",
+      origin: "Cut & Sewn — Porto, PT",
+      care: "Cold Wash, Line Dry, Warm Iron",
+      fit: "True to Size, Tapered Leg",
+      art: `<path d="M40 12 H80 L84 30 H36 Z" stroke="#2b1a10" stroke-width="1.3"/><path d="M42 30 H78 L80 140 H40 Z" stroke="#2b1a10" stroke-width="1.3"/><line x1="60" y1="30" x2="60" y2="140" stroke="#8c7256" stroke-width="0.6" stroke-dasharray="2 4"/>`
+    },
+    "linen-overshirt": {
+      name: "Linen Overshirt",
+      price: 188,
+      tag: "Restock",
+      fabric: "100% Linen",
+      desc: "A relaxed linen overshirt, structured enough to layer over a tee, soft enough to wear on its own once the weather turns.",
+      sizes: ["S","M","L","XL"],
+      outOfStock: [],
+      composition: "100% Linen",
+      origin: "Cut & Sewn — Porto, PT",
+      care: "Cold Wash, Line Dry, Warm Iron",
+      fit: "True to Size, Relaxed",
+      art: `<path d="M25 25 L60 12 L95 25 L100 60 L85 65 L88 135 H32 L35 65 L20 60 Z" stroke="#2b1a10" stroke-width="1.3"/>`
+    }
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get("id") || "weekday-tee";
+  const p = PRODUCTS[id] || PRODUCTS["weekday-tee"];
+
+  document.title = `${p.name} — lilee boutique`;
+  document.getElementById("crumbName").textContent = p.name;
+
+  let selectedSize = null;
+  let qty = 1;
+
+  const root = document.getElementById("productRoot");
+  root.innerHTML = `
+    <div class="product-art">
+      ${p.tag ? `<span class="art-tag">${p.tag}</span>` : ""}
+      <svg viewBox="0 0 120 150" fill="none">${p.art}</svg>
+    </div>
+    <div class="product-info">
+      <div class="label">${p.fabric} · Small Batch</div>
+      <h1>${p.name}</h1>
+      <div class="price-row"><span class="price">$${p.price}</span></div>
+      <p class="product-desc">${p.desc}</p>
+
+      <div class="field">
+        <div class="field-head">
+          <span class="label" style="margin:0;">Size</span>
+          <a class="size-guide-link" href="#">Size Guide</a>
+        </div>
+        <div class="size-row" id="sizeRow"></div>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><span class="label" style="margin:0;">Quantity</span></div>
+        <div class="qty-row">
+          <button id="qtyMinus" type="button">−</button>
+          <span id="qtyVal">1</span>
+          <button id="qtyPlus" type="button">+</button>
+        </div>
+      </div>
+
+      <p class="stock-note" id="stockNote">Select a size to continue.</p>
+
+      <div class="buy-row">
+        <button class="btn-secondary" id="addBagBtn" type="button">Add to Bag</button>
+        <button class="btn-primary" id="buyNowBtn" type="button">Buy Now</button>
+      </div>
+
+      <div class="accordion">
+        <div class="acc-item">
+          <div class="acc-head">Composition &amp; Care <span class="plus">+</span></div>
+          <div class="acc-body"><div class="acc-body-inner">
+            <div class="care-row"><span>Composition</span><b>${p.composition}</b></div>
+            <div class="care-row"><span>Origin</span><b>${p.origin}</b></div>
+            <div class="care-row"><span>Care</span><b>${p.care}</b></div>
+          </div></div>
+        </div>
+        <div class="acc-item">
+          <div class="acc-head">Fit &amp; Sizing <span class="plus">+</span></div>
+          <div class="acc-body"><div class="acc-body-inner">
+            <p>${p.fit}. If you're between sizes, we'd suggest sizing up — the fabric is pre-washed and holds its shape rather than stretching out.</p>
+          </div></div>
+        </div>
+        <div class="acc-item">
+          <div class="acc-head">Shipping &amp; Returns <span class="plus">+</span></div>
+          <div class="acc-body"><div class="acc-body-inner">
+            <p>Free shipping on orders over $150. Unworn pieces with tags attached can be returned within 30 days for a full refund.</p>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const sizeRow = document.getElementById("sizeRow");
+  p.sizes.forEach(size => {
+    const isOut = p.outOfStock.includes(size);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "size-btn" + (isOut ? " disabled" : "");
+    btn.textContent = size;
+    if(!isOut){
+      btn.addEventListener("click", () => {
+        selectedSize = size;
+        document.querySelectorAll(".size-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("stockNote").textContent = `Size ${size} selected — 1 in stock nearby.`;
+      });
+    }
+    sizeRow.appendChild(btn);
+  });
+
+  document.getElementById("qtyMinus").addEventListener("click", () => {
+    qty = Math.max(1, qty - 1);
+    document.getElementById("qtyVal").textContent = qty;
+  });
+  document.getElementById("qtyPlus").addEventListener("click", () => {
+    qty = Math.min(9, qty + 1);
+    document.getElementById("qtyVal").textContent = qty;
+  });
+
+  let bagCount = 0;
+  const toast = document.getElementById("toast");
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 1800);
+  }
+
+  document.getElementById("addBagBtn").addEventListener("click", () => {
+    if(!selectedSize){ showToast("Please select a size first"); return; }
+    bagCount += qty;
+    document.getElementById("bagCount").textContent = bagCount;
+    showToast(`Added ${p.name} (${selectedSize}) × ${qty} to bag`);
+  });
+
+  document.getElementById("buyNowBtn").addEventListener("click", () => {
+    if(!selectedSize){ showToast("Please select a size first"); return; }
+    showToast("Taking you to checkout…");
+    // In a live store this would redirect to the checkout / payment flow, e.g.:
+    // window.location.href = `checkout.html?id=${id}&size=${selectedSize}&qty=${qty}`;
+  });
+
+  document.querySelectorAll(".acc-item").forEach(item => {
+    item.querySelector(".acc-head").addEventListener("click", () => {
+      const wasOpen = item.classList.contains("open");
+      document.querySelectorAll(".acc-item").forEach(i => i.classList.remove("open"));
+      if(!wasOpen) item.classList.add("open");
+    });
+  });
+
+  const relatedGrid = document.getElementById("relatedGrid");
+  Object.keys(PRODUCTS).filter(k => k !== id).slice(0,4).forEach(key => {
+    const rp = PRODUCTS[key];
+    const a = document.createElement("a");
+    a.className = "card";
+    a.href = `product.html?id=${key}`;
+    a.innerHTML = `
+      <div class="card-art"><svg viewBox="0 0 120 150" fill="none">${rp.art}</svg></div>
+      <h3>${rp.name}</h3>
+      <span class="price">$${rp.price}</span>
+    `;
+    relatedGrid.appendChild(a);
+  });
+</script>
+
+</body>
+</html>
