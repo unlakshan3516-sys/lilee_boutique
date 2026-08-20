@@ -32,7 +32,7 @@
   }
   a{color:inherit; text-decoration:none;}
   img,svg{display:block; max-width:100%;}
-
+ 
   .label{
     font-family:'IBM Plex Mono', monospace;
     font-size:11px;
@@ -40,16 +40,16 @@
     text-transform:uppercase;
     color:var(--stone);
   }
-
+ 
   h1,h2,h3{
     font-family:'Fraunces', serif;
     font-weight:450;
     letter-spacing:-0.01em;
     color:var(--ink);
   }
-
+ 
   .wrap{max-width:1240px; margin:0 auto; padding:0 40px;}
-
+ 
   /* ---------- NAV ---------- */
   header{
     position:sticky; top:0; z-index:50;
@@ -92,13 +92,8 @@
   .nav-links a:hover::after{ width:100%; }
   .nav-right{ display:flex; align-items:center; gap:22px; }
   .icon-btn{ font-size:13px; letter-spacing:0.04em; text-transform:uppercase; font-weight:500; }
-  .bag{
-    display:flex; align-items:center; gap:6px;
-    border:1px solid var(--ink); padding:8px 14px; border-radius:2px;
-    font-size:12px; letter-spacing:0.05em; text-transform:uppercase;
-  }
   .nav-toggle{ display:none; }
-
+ 
   /* ---------- HERO ---------- */
   .hero{
     display:grid; grid-template-columns:1.1fr 1fr; align-items:center;
@@ -130,10 +125,10 @@
     font-size:13px; letter-spacing:0.05em; text-transform:uppercase; font-weight:500;
     border-bottom:1px solid var(--ink); padding-bottom:3px;
   }
-
+ 
   .hero-art{ position:relative; }
   .hero-art svg{ width:100%; height:auto; }
-
+ 
   /* fabric weave texture strip */
   .weave-strip{
     overflow:hidden; border-top:1px solid var(--stone-line); border-bottom:1px solid var(--stone-line);
@@ -154,7 +149,7 @@
     text-transform:uppercase; color:var(--stone);
   }
   .weave-track span::after{ content:'—'; margin-left:48px; color:var(--stone-line); }
-
+ 
   /* ---------- COLLECTION ---------- */
   .section{ padding:100px 0 40px; }
   .section-head{
@@ -163,9 +158,30 @@
   }
   .section-head h2{ font-size:clamp(28px,3.4vw,40px); }
   .section-head p{ max-width:340px; color:#4a4238; font-size:14px; }
-
+ 
+  .filter-tabs{
+    display:flex; gap:10px; margin-bottom:40px; flex-wrap:wrap;
+  }
+  .filter-btn{
+    font-family:'Inter', sans-serif; font-size:12px; letter-spacing:0.06em; text-transform:uppercase;
+    font-weight:500; padding:9px 20px; border:1px solid var(--stone-line); border-radius:20px;
+    background:transparent; color:var(--ink); cursor:pointer; transition:all 0.2s ease;
+  }
+  .filter-btn:hover{ border-color:var(--ink); }
+  .filter-btn.active{ background:var(--ink); color:var(--bone); border-color:var(--ink); }
+ 
   .grid{
     display:grid; grid-template-columns:repeat(4, 1fr); gap:28px;
+  }
+  .card.is-hidden{ display:none; }
+  .card-art .photo-slot{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    opacity:0; pointer-events:none;
+  }
+  .card-cat{
+    position:absolute; bottom:12px; left:12px;
+    font-family:'IBM Plex Mono', monospace; font-size:9.5px; letter-spacing:0.1em;
+    text-transform:uppercase; color:var(--stone);
   }
   .card{ display:flex; flex-direction:column; cursor:pointer; }
   .card:hover .card-art{ border-color:var(--ink); }
@@ -189,7 +205,7 @@
   }
   .card h3{ font-size:17px; font-weight:450; margin-bottom:4px; }
   .card .price{ font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--stone); }
-
+ 
   /* ---------- CARE LABEL SIGNATURE SECTION ---------- */
   .signature{
     background:var(--ink); color:var(--bone);
@@ -218,7 +234,7 @@
   .signature-text .label{ color:var(--brass); margin-bottom:20px; }
   .signature-text h2{ color:var(--bone); font-size:clamp(28px,3.6vw,42px); margin-bottom:22px; }
   .signature-text p{ color:#c9beac; font-size:15px; max-width:460px; margin-bottom:14px; }
-
+ 
   /* ---------- STRIP ---------- */
   .press{
     display:flex; justify-content:space-between; align-items:center;
@@ -228,7 +244,7 @@
   .press span{
     font-family:'Fraunces', serif; font-style:italic; font-size:19px; color:#665c4d;
   }
-
+ 
   /* ---------- NEWSLETTER ---------- */
   .newsletter{
     padding:100px 0; text-align:center;
@@ -247,7 +263,7 @@
     background:transparent; border:none; font-size:13px; letter-spacing:0.05em;
     text-transform:uppercase; font-weight:500; cursor:pointer; padding:12px 4px;
   }
-
+ 
   /* ---------- FOOTER ---------- */
   footer{
     background:var(--bone-soft); border-top:1px solid var(--stone-line);
@@ -267,7 +283,7 @@
     border-top:1px solid var(--stone-line);
     font-size:12px; color:var(--stone); flex-wrap:wrap; gap:10px;
   }
-
+ 
   @media (max-width:860px){
     .nav-links{ display:none; }
     .hero{ grid-template-columns:1fr; padding-top:44px; }
@@ -280,7 +296,7 @@
 </style>
 </head>
 <body>
-
+ 
 <header>
   <nav>
     <div class="logo">
@@ -293,12 +309,11 @@
       <a href="#">Journal</a>
     </div>
     <div class="nav-right">
-      <a href="#" class="icon-btn">Account</a>
-      <a href="#" class="bag">Bag (0)</a>
+      <a href="#" class="icon-btn">Visit Us</a>
     </div>
   </nav>
 </header>
-
+ 
 <section class="hero">
   <div class="hero-copy">
     <div class="hero-eyebrow">
@@ -308,7 +323,7 @@
     <h1>Everyday dressing,<br><em>held to a higher standard.</em></h1>
     <p>Considered basics cut from 100% linen and 100% cotton — made to be worn on repeat, not just once.</p>
     <div class="hero-ctas">
-      <a href="#collection" class="btn-primary">Shop the Edit</a>
+      <a href="#collection" class="btn-primary">View the Collection</a>
       <a href="#" class="btn-ghost">Our Materials</a>
     </div>
   </div>
@@ -325,7 +340,7 @@
     </svg>
   </div>
 </section>
-
+ 
 <div class="weave-strip">
   <div class="weave-track">
     <span>100% Linen</span>
@@ -338,64 +353,152 @@
     <span>Cut &amp; sewn in small batches</span>
   </div>
 </div>
-
+ 
 <section class="section" id="collection">
   <div class="wrap">
     <div class="section-head">
       <h2>The Everyday Edit</h2>
-      <p>Four pieces we'd stake the label on — all cut from 100% linen or 100% cotton, nothing blended in.</p>
+      <p>Nine pieces we'd stake the label on — all cut from 100% linen or 100% cotton, nothing blended in.</p>
     </div>
-    <div class="grid">
-
-      <a class="card" href="product.html?id=weekday-tee">
+ 
+    <div class="filter-tabs">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="women">Women</button>
+      <button class="filter-btn" data-filter="men">Men</button>
+      <button class="filter-btn" data-filter="unisex">Unisex</button>
+    </div>
+ 
+    <div class="grid" id="productGrid">
+ 
+      <!-- WOMEN -->
+      <!-- PHOTO: replace the <svg> block below with
+           <img src="photos/women-wrap-dress.jpg" alt="Linen Wrap Dress"> once you have a real photo -->
+      <a class="card" href="product.html?id=linen-wrap-dress" data-category="women">
         <div class="card-art">
           <span class="card-tag">New</span>
           <svg viewBox="0 0 120 150" fill="none">
-            <path d="M30 20 L45 10 L75 10 L90 20 L108 32 L98 55 L82 45 L82 135 L38 135 L38 45 L22 55 L12 32 Z" stroke="#211c17" stroke-width="1.3"/>
+            <path d="M44 14 L76 14 L82 42 L96 132 L24 132 L38 42 Z" stroke="#211c17" stroke-width="1.3"/>
+            <path d="M50 14 C54 26 66 26 70 14" fill="none" stroke="#211c17" stroke-width="1.3"/>
+            <line x1="60" y1="42" x2="60" y2="132" stroke="#a9895f" stroke-width="0.6" stroke-dasharray="2 4"/>
           </svg>
+          <span class="card-cat">Women</span>
         </div>
-        <h3>Cotton Weekday Tee</h3>
-        <span class="price">$68</span>
+        <h3>Linen Wrap Dress</h3>
+        <span class="price">$148</span>
       </a>
-
-      <a class="card" href="product.html?id=cotton-crewneck">
+ 
+      <!-- PHOTO: replace with <img src="photos/women-poplin-blouse.jpg" alt="Cotton Poplin Blouse"> -->
+      <a class="card" href="product.html?id=cotton-poplin-blouse" data-category="women">
         <div class="card-art">
           <svg viewBox="0 0 120 150" fill="none">
-            <path d="M35 15 H85 V30 H95 L100 60 H85 V135 H35 V60 H20 L25 30 H35 Z" stroke="#211c17" stroke-width="1.3"/>
-            <line x1="60" y1="30" x2="60" y2="135" stroke="#a9895f" stroke-width="0.6" stroke-dasharray="2 4"/>
+            <path d="M38 16 L60 8 L82 16 L92 34 L80 44 L80 130 L40 130 L40 44 L28 34 Z" stroke="#211c17" stroke-width="1.3"/>
           </svg>
+          <span class="card-cat">Women</span>
         </div>
-        <h3>Cotton Crewneck</h3>
-        <span class="price">$118</span>
+        <h3>Cotton Poplin Blouse</h3>
+        <span class="price">$98</span>
       </a>
-
-      <a class="card" href="product.html?id=linen-trouser">
+ 
+      <!-- PHOTO: replace with <img src="photos/women-silk-cotton-cami.jpg" alt="Silk-Cotton Cami"> -->
+      <a class="card" href="product.html?id=silk-cotton-cami" data-category="women">
+        <div class="card-art">
+          <svg viewBox="0 0 120 150" fill="none">
+            <path d="M42 20 L48 10 L72 10 L78 20 L74 40 L46 40 Z" stroke="#211c17" stroke-width="1.3"/>
+            <path d="M46 40 L38 128 L82 128 L74 40 Z" stroke="#211c17" stroke-width="1.3"/>
+          </svg>
+          <span class="card-cat">Women</span>
+        </div>
+        <h3>Silk-Cotton Cami</h3>
+        <span class="price">$88</span>
+      </a>
+ 
+      <!-- MEN -->
+      <!-- PHOTO: replace with <img src="photos/men-linen-trouser.jpg" alt="Linen Tapered Trouser"> -->
+      <a class="card" href="product.html?id=linen-trouser" data-category="men">
         <div class="card-art">
           <svg viewBox="0 0 120 150" fill="none">
             <path d="M40 12 H80 L84 30 H36 Z" stroke="#211c17" stroke-width="1.3"/>
             <path d="M42 30 H78 L80 140 H40 Z" stroke="#211c17" stroke-width="1.3"/>
             <line x1="60" y1="30" x2="60" y2="140" stroke="#a9895f" stroke-width="0.6" stroke-dasharray="2 4"/>
           </svg>
+          <span class="card-cat">Men</span>
         </div>
         <h3>Linen Tapered Trouser</h3>
         <span class="price">$168</span>
       </a>
-
-      <a class="card" href="product.html?id=linen-overshirt">
+ 
+      <!-- PHOTO: replace with <img src="photos/men-linen-overshirt.jpg" alt="Linen Overshirt"> -->
+      <a class="card" href="product.html?id=linen-overshirt" data-category="men">
         <div class="card-art">
           <span class="card-tag">Restock</span>
           <svg viewBox="0 0 120 150" fill="none">
             <path d="M25 25 L60 12 L95 25 L100 60 L85 65 L88 135 H32 L35 65 L20 60 Z" stroke="#211c17" stroke-width="1.3"/>
           </svg>
+          <span class="card-cat">Men</span>
         </div>
         <h3>Linen Overshirt</h3>
         <span class="price">$188</span>
       </a>
-
+ 
+      <!-- PHOTO: replace with <img src="photos/men-oxford-shirt.jpg" alt="Cotton Oxford Shirt"> -->
+      <a class="card" href="product.html?id=cotton-oxford-shirt" data-category="men">
+        <div class="card-art">
+          <svg viewBox="0 0 120 150" fill="none">
+            <path d="M35 15 H85 V30 H95 L100 60 H85 V135 H35 V60 H20 L25 30 H35 Z" stroke="#211c17" stroke-width="1.3"/>
+            <path d="M45 15 L60 26 L75 15" fill="none" stroke="#211c17" stroke-width="1.3"/>
+          </svg>
+          <span class="card-cat">Men</span>
+        </div>
+        <h3>Cotton Oxford Shirt</h3>
+        <span class="price">$92</span>
+      </a>
+ 
+      <!-- UNISEX -->
+      <!-- PHOTO: replace with <img src="photos/unisex-weekday-tee.jpg" alt="Cotton Weekday Tee"> -->
+      <a class="card" href="product.html?id=weekday-tee" data-category="unisex">
+        <div class="card-art">
+          <span class="card-tag">New</span>
+          <svg viewBox="0 0 120 150" fill="none">
+            <path d="M30 20 L45 10 L75 10 L90 20 L108 32 L98 55 L82 45 L82 135 L38 135 L38 45 L22 55 L12 32 Z" stroke="#211c17" stroke-width="1.3"/>
+          </svg>
+          <span class="card-cat">Unisex</span>
+        </div>
+        <h3>Cotton Weekday Tee</h3>
+        <span class="price">$68</span>
+      </a>
+ 
+      <!-- PHOTO: replace with <img src="photos/unisex-crewneck.jpg" alt="Cotton Crewneck"> -->
+      <a class="card" href="product.html?id=cotton-crewneck" data-category="unisex">
+        <div class="card-art">
+          <svg viewBox="0 0 120 150" fill="none">
+            <path d="M35 15 H85 V30 H95 L100 60 H85 V135 H35 V60 H20 L25 30 H35 Z" stroke="#211c17" stroke-width="1.3"/>
+            <line x1="60" y1="30" x2="60" y2="135" stroke="#a9895f" stroke-width="0.6" stroke-dasharray="2 4"/>
+          </svg>
+          <span class="card-cat">Unisex</span>
+        </div>
+        <h3>Cotton Crewneck</h3>
+        <span class="price">$118</span>
+      </a>
+ 
+      <!-- PHOTO: replace with <img src="photos/unisex-scarf.jpg" alt="Wool-Cotton Scarf"> -->
+      <a class="card" href="product.html?id=wool-cotton-scarf" data-category="unisex">
+        <div class="card-art">
+          <svg viewBox="0 0 120 150" fill="none">
+            <path d="M20 40 Q60 20 100 40" fill="none" stroke="#211c17" stroke-width="1.3"/>
+            <path d="M20 55 Q60 35 100 55" fill="none" stroke="#211c17" stroke-width="1.3"/>
+            <line x1="35" y1="55" x2="30" y2="120" stroke="#211c17" stroke-width="1.3"/>
+            <line x1="85" y1="55" x2="90" y2="120" stroke="#211c17" stroke-width="1.3"/>
+          </svg>
+          <span class="card-cat">Unisex</span>
+        </div>
+        <h3>Wool-Cotton Scarf</h3>
+        <span class="price">$58</span>
+      </a>
+ 
     </div>
   </div>
 </section>
-
+ 
 <section class="signature">
   <div class="wrap sig-grid">
     <div class="care-label">
@@ -413,7 +516,7 @@
     </div>
   </div>
 </section>
-
+ 
 <div class="wrap">
   <div class="press">
     <span>"Basics that actually last."</span>
@@ -422,7 +525,7 @@
     <span>Studio Notes</span>
   </div>
 </div>
-
+ 
 <section class="newsletter">
   <div class="wrap">
     <div class="label" style="justify-content:center; display:flex; margin-bottom:18px;">Stay Informed</div>
@@ -433,7 +536,7 @@
     </div>
   </div>
 </section>
-
+ 
 <footer>
   <div class="wrap">
     <div class="foot-grid">
@@ -469,6 +572,24 @@
     </div>
   </div>
 </footer>
-
+ 
+<script>
+  // Category filter tabs — Women / Men / Unisex / All
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('#productGrid .card');
+ 
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      cards.forEach(card => {
+        const show = filter === 'all' || card.dataset.category === filter;
+        card.classList.toggle('is-hidden', !show);
+      });
+    });
+  });
+</script>
+ 
 </body>
 </html>
