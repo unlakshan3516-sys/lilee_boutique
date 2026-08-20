@@ -188,14 +188,13 @@
       <a href="#">Journal</a>
     </div>
     <div class="nav-right">
-      <a href="#" class="icon-btn">Account</a>
-      <a href="#" class="bag">Bag (<span id="bagCount">0</span>)</a>
+      <a href="index.html#collection" class="icon-btn">Visit Us</a>
     </div>
   </nav>
 </header>
 
 <div class="wrap crumb">
-  <a href="index.html">Shop</a> &nbsp;/&nbsp; <span id="crumbName">Product</span>
+  <a href="index.html">Shop</a> &nbsp;/&nbsp; <span id="crumbCategory">Category</span> &nbsp;/&nbsp; <span id="crumbName">Product</span>
 </div>
 
 <section class="product wrap" id="productRoot">
@@ -221,6 +220,7 @@
       name: "Cotton Weekday Tee",
       price: 68,
       tag: "New",
+      category: "unisex",
       fabric: "100% Cotton",
       desc: "A heavyweight cotton tee built for daily rotation — dense enough to hold its shape wash after wash, soft enough to wear straight off the line.",
       sizes: ["XS","S","M","L","XL"],
@@ -235,6 +235,7 @@
       name: "Cotton Crewneck",
       price: 118,
       tag: "",
+      category: "unisex",
       fabric: "100% Cotton",
       desc: "A brushed cotton crewneck with a substantial hand-feel — layers cleanly under the overshirt or stands alone on its own.",
       sizes: ["XS","S","M","L","XL"],
@@ -245,10 +246,26 @@
       fit: "True to Size, Relaxed",
       art: `<path d="M35 15 H85 V30 H95 L100 60 H85 V135 H35 V60 H20 L25 30 H35 Z" stroke="#2b1a10" stroke-width="1.3"/><line x1="60" y1="30" x2="60" y2="135" stroke="#8c7256" stroke-width="0.6" stroke-dasharray="2 4"/>`
     },
+    "wool-cotton-scarf": {
+      name: "Wool-Cotton Scarf",
+      price: 58,
+      tag: "",
+      category: "unisex",
+      fabric: "80% Wool, 20% Cotton",
+      desc: "A lightweight wool-cotton scarf, loosely woven for warmth without bulk — finished with a soft fringe at both ends.",
+      sizes: ["One Size"],
+      outOfStock: [],
+      composition: "80% Wool, 20% Cotton",
+      origin: "Woven — Porto, PT",
+      care: "Hand Wash Cold, Lay Flat to Dry",
+      fit: "One Size",
+      art: `<path d="M20 40 Q60 20 100 40" fill="none" stroke="#2b1a10" stroke-width="1.3"/><path d="M20 55 Q60 35 100 55" fill="none" stroke="#2b1a10" stroke-width="1.3"/><line x1="35" y1="55" x2="30" y2="120" stroke="#2b1a10" stroke-width="1.3"/><line x1="85" y1="55" x2="90" y2="120" stroke="#2b1a10" stroke-width="1.3"/>`
+    },
     "linen-trouser": {
       name: "Linen Tapered Trouser",
       price: 168,
       tag: "",
+      category: "men",
       fabric: "100% Linen",
       desc: "A tapered linen trouser cut for warm-weather tailoring — breathable, softly structured, and finished with a clean waistband.",
       sizes: ["28","30","32","34","36"],
@@ -263,6 +280,7 @@
       name: "Linen Overshirt",
       price: 188,
       tag: "Restock",
+      category: "men",
       fabric: "100% Linen",
       desc: "A relaxed linen overshirt, structured enough to layer over a tee, soft enough to wear on its own once the weather turns.",
       sizes: ["S","M","L","XL"],
@@ -272,6 +290,66 @@
       care: "Cold Wash, Line Dry, Warm Iron",
       fit: "True to Size, Relaxed",
       art: `<path d="M25 25 L60 12 L95 25 L100 60 L85 65 L88 135 H32 L35 65 L20 60 Z" stroke="#2b1a10" stroke-width="1.3"/>`
+    },
+    "cotton-oxford-shirt": {
+      name: "Cotton Oxford Shirt",
+      price: 92,
+      tag: "",
+      category: "men",
+      fabric: "100% Cotton",
+      desc: "A classic Oxford-weave shirt with a clean collar — sturdy enough for daily wear, sharp enough to layer under a jacket.",
+      sizes: ["S","M","L","XL","XXL"],
+      outOfStock: [],
+      composition: "100% Cotton",
+      origin: "Cut & Sewn — Porto, PT",
+      care: "Cold Wash, Line Dry, Warm Iron",
+      fit: "True to Size, Tailored",
+      art: `<path d="M35 15 H85 V30 H95 L100 60 H85 V135 H35 V60 H20 L25 30 H35 Z" stroke="#2b1a10" stroke-width="1.3"/><path d="M45 15 L60 26 L75 15" fill="none" stroke="#2b1a10" stroke-width="1.3"/>`
+    },
+    "linen-wrap-dress": {
+      name: "Linen Wrap Dress",
+      price: 148,
+      tag: "New",
+      category: "women",
+      fabric: "100% Linen",
+      desc: "A wrap dress cut from washed linen — ties at the waist, falls loose through the body, and moves easily from morning to evening.",
+      sizes: ["XS","S","M","L","XL"],
+      outOfStock: [],
+      composition: "100% Linen",
+      origin: "Cut & Sewn — Porto, PT",
+      care: "Cold Wash, Line Dry, Warm Iron",
+      fit: "True to Size, Relaxed",
+      art: `<path d="M44 14 L76 14 L82 42 L96 132 L24 132 L38 42 Z" stroke="#2b1a10" stroke-width="1.3"/><path d="M50 14 C54 26 66 26 70 14" fill="none" stroke="#2b1a10" stroke-width="1.3"/><line x1="60" y1="42" x2="60" y2="132" stroke="#8c7256" stroke-width="0.6" stroke-dasharray="2 4"/>`
+    },
+    "cotton-poplin-blouse": {
+      name: "Cotton Poplin Blouse",
+      price: 98,
+      tag: "",
+      category: "women",
+      fabric: "100% Cotton",
+      desc: "A crisp poplin blouse with a soft drape — light enough for warm days, structured enough to hold its shape through the shoulders.",
+      sizes: ["XS","S","M","L","XL"],
+      outOfStock: ["XL"],
+      composition: "100% Cotton",
+      origin: "Cut & Sewn — Porto, PT",
+      care: "Cold Wash, Line Dry",
+      fit: "True to Size, Relaxed",
+      art: `<path d="M38 16 L60 8 L82 16 L92 34 L80 44 L80 130 L40 130 L40 44 L28 34 Z" stroke="#2b1a10" stroke-width="1.3"/>`
+    },
+    "silk-cotton-cami": {
+      name: "Silk-Cotton Cami",
+      price: 88,
+      tag: "",
+      category: "women",
+      fabric: "70% Silk, 30% Cotton",
+      desc: "A silk-cotton camisole with a soft fall and a clean, unlined finish — made to layer under a shirt or worn on its own.",
+      sizes: ["XS","S","M","L"],
+      outOfStock: [],
+      composition: "70% Silk, 30% Cotton",
+      origin: "Cut & Sewn — Porto, PT",
+      care: "Hand Wash Cold, Line Dry",
+      fit: "True to Size, Fitted",
+      art: `<path d="M42 20 L48 10 L72 10 L78 20 L74 40 L46 40 Z" stroke="#2b1a10" stroke-width="1.3"/><path d="M46 40 L38 128 L82 128 L74 40 Z" stroke="#2b1a10" stroke-width="1.3"/>`
     }
   };
 
@@ -281,6 +359,8 @@
 
   document.title = `${p.name} — lilee boutique`;
   document.getElementById("crumbName").textContent = p.name;
+  const categoryLabels = { women: "Women", men: "Men", unisex: "Unisex" };
+  document.getElementById("crumbCategory").textContent = categoryLabels[p.category] || "Shop";
 
   let selectedSize = null;
   let qty = 1;
@@ -292,7 +372,7 @@
       <svg viewBox="0 0 120 150" fill="none">${p.art}</svg>
     </div>
     <div class="product-info">
-      <div class="label">${p.fabric} · Small Batch</div>
+      <div class="label">${p.fabric} · ${categoryLabels[p.category] || ""} · Small Batch</div>
       <h1>${p.name}</h1>
       <div class="price-row"><span class="price">$${p.price}</span></div>
       <p class="product-desc">${p.desc}</p>
@@ -404,7 +484,12 @@
   });
 
   const relatedGrid = document.getElementById("relatedGrid");
-  Object.keys(PRODUCTS).filter(k => k !== id).slice(0,4).forEach(key => {
+  const otherIds = Object.keys(PRODUCTS).filter(k => k !== id);
+  const sameCategory = otherIds.filter(k => PRODUCTS[k].category === p.category);
+  const rest = otherIds.filter(k => PRODUCTS[k].category !== p.category);
+  const relatedIds = [...sameCategory, ...rest].slice(0, 4);
+
+  relatedIds.forEach(key => {
     const rp = PRODUCTS[key];
     const a = document.createElement("a");
     a.className = "card";
